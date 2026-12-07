@@ -137,8 +137,8 @@
   setInterval(tick, 1000);
 
   /* ===== SAVE THE DATE =====
-     Tombol "Simpan ke Kalender" mengunduh file .ics Resepsi
-     (Minggu, 6 Desember 2026, 10.00-12.00 WIB) yang bisa dibuka
+     Tombol "Simpan ke Kalender" mengunduh file .ics Ngunduh Mantu
+     (Minggu, 13 Desember 2026, 10.00-12.00 WIB) yang bisa dibuka
      Google Calendar, Apple Calendar, dan Outlook. Waktu diambil
      dari target countdown yang sama (#cd data-target). */
   var saveBtn = $("#btn-save-cal");
@@ -154,17 +154,17 @@
           "VERSION:2.0",
           "PRODID:-//Ayu & Ezi//Save The Date//ID",
           "BEGIN:VEVENT",
-          "UID:resepsi-ayu-ezi@alyads.github.io",
+          "UID:ngunduh-mantu-ayu-ezi@alyads.github.io",
           "DTSTAMP:" + fmt(new Date()),
           "DTSTART:" + fmt(start),
           "DTEND:" + fmt(end),
-          "SUMMARY:Resepsi Pernikahan Ayu & Ezi",
-          "LOCATION:Kediaman Mempelai Wanita\, Jl. Sederhana Pasar 7 Tembung\, Percut Sei Tuan\, Deli Serdang",
+          "SUMMARY:Ngunduh Mantu Ayu & Ezi",
+          "LOCATION:Kediaman Mempelai Lelaki\, Jl. M. Yakub Lubis Gg. Ismail",
           "DESCRIPTION:Info lengkap: https://alyads.github.io/01/ayu-ezi/",
           "BEGIN:VALARM",
           "TRIGGER:-P1D",
           "ACTION:DISPLAY",
-          "DESCRIPTION:Resepsi Pernikahan Ayu & Ezi besok",
+          "DESCRIPTION:Ngunduh Mantu Ayu & Ezi besok",
           "END:VALARM",
           "END:VEVENT",
           "END:VCALENDAR",
@@ -172,7 +172,7 @@
         blob = new Blob([ics], { type: "text/calendar" }),
         a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "Resepsi-Ayu-Ezi.ics";
+      a.download = "Ngunduh-Mantu-Ayu-Ezi.ics";
       document.body.appendChild(a);
       a.click();
       a.remove();
