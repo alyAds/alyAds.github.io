@@ -1,0 +1,1015 @@
+:root {
+  --navy: #4a5a74;
+  --navy-dark: #2e3f54;
+  --gold: #d7ac64;
+  --ink: #404f6a;
+  --vh: 1vh;
+  --w: 450px;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif; /* ganti ke 'analogue' jika punya lisensinya */
+  --font-body: "Cormorant Garamond", "Times New Roman", serif; /* ganti ke 'bodebeck' jika punya lisensinya */
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: #dfe3ea;
+  font-family: var(--font-body);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+body.locked {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: calc(var(--vh) * 100);
+  overflow: hidden;
+}
+.page {
+  max-width: var(--w);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- efek reveal (meniru .idb-ef) ---------- */
+.rv {
+  opacity: 0;
+  transition-property: transform, opacity;
+  transition-timing-function: ease;
+  transition-duration: 2000ms;
+  transition-delay: var(--d, 0ms);
+}
+.rv.fade-up {
+  transform: translateY(6rem) scale(0.93);
+}
+.rv.fade-in {
+  transform: scale(0.92);
+}
+.rv.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- COVER ---------- */
+#sec {
+  position: fixed;
+  inset: 0;
+  margin: 0 auto;
+  width: min(100%, var(--w));
+  height: calc(var(--vh) * 100);
+  z-index: 999;
+  pointer-events: none;
+  overflow: hidden;
+}
+#sec.closing {
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+#kolom {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px 56px;
+  pointer-events: auto;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+#kolom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #4a5a7400 0%, #4a5a74 100%);
+}
+#kolom > * {
+  position: relative;
+  z-index: 1;
+}
+#kolom.slide {
+  transform: translateY(-100%);
+  transition: transform 1.5s ease-in-out;
+}
+.c-sub {
+  font-family: "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.c-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 35px;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+.c-to {
+  font-family: "Roboto Slab", serif;
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.c-guest {
+  font-family: "Roboto Slab", serif;
+  font-size: 17px;
+  color: #fff;
+  margin-bottom: 22px;
+}
+#open {
+  display: inline-block;
+  cursor: pointer;
+  background: var(--navy-dark);
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 11px;
+  padding: 10px 20px;
+  font-family: "Arima", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+#open:hover,
+#open:focus {
+  background: var(--navy);
+}
+
+/* ---------- HALAMAN 2 (hero) ---------- */
+.hero {
+  position: relative;
+  min-height: calc(var(--vh) * 100);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: url("../assets/hero-bg.webp") bottom center/cover no-repeat;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d5d5d5;
+  opacity: 0.2;
+}
+.arch {
+  position: relative;
+  z-index: 3;
+  width: 300px;
+  padding: 10px;
+  border-radius: 300px;
+  background: #ffffff69;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.photo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 300px 300px 0 0;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 40vh;
+  min-height: 350px;
+  object-fit: cover;
+  object-position: top center;
+  background: #fff;
+}
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 500px 500px 0 0;
+  background: linear-gradient(to bottom, #44546e00 36%, #44546e);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+.h-sub {
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+  margin-top: 22px;
+}
+.h-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 35px;
+  line-height: 1.2;
+  color: var(--gold);
+  text-shadow: 1px 1px 1px #fff;
+  margin-top: 14px;
+}
+.h-date {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 20px;
+}
+.h-btn {
+  display: inline-block;
+  margin-top: 34px;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  transition: background 0.3s;
+}
+.h-btn:hover,
+.h-btn:focus {
+  background: #d5af6f;
+}
+.spacer {
+  height: 50px;
+}
+
+/* ---------- burung beterbangan ---------- */
+.birds {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3rem);
+  transition: opacity 2.5s ease, transform 2.5s ease;
+}
+.birds.active {
+  opacity: 1;
+  transform: none;
+}
+.birds svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- tombol musik ---------- */
+#music {
+  position: fixed;
+  right: max(14px, calc(50% - var(--w) / 2 + 14px));
+  bottom: 90px;
+  z-index: 50;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+#music.show {
+  display: grid;
+  place-items: center;
+}
+#music svg {
+  width: 34px;
+  height: 34px;
+}
+#music.playing svg {
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ======== BAGIAN LANJUTAN ======== */
+:root {
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-title: "Cinzel", "Times New Roman", serif;
+  --font-news: "Newsreader", "Times New Roman", serif;
+}
+.sec {
+  position: relative;
+  padding: 0;
+}
+.rv.zoom {
+  transform: translateY(2.5rem) scale(0.9);
+}
+.rv.zoom.active {
+  transform: none;
+}
+.rv.fade-left {
+  transform: translateX(4rem);
+}
+.rv.fade-right {
+  transform: translateX(-4rem);
+}
+.center {
+  text-align: center;
+}
+.gold {
+  color: var(--gold);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn:hover,
+.btn:focus {
+  background: #7a7a7a;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.ig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #916c4f;
+  color: #fff;
+  border-radius: 20px;
+  padding: 6px 10px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.ig:hover {
+  background: #b89c7a;
+}
+.ig svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* quote */
+.quote {
+  background: #4a5a74 url("../assets/bg-amplop.jpg") bottom center/cover;
+  padding: 50px 30px 60px;
+  color: #fff;
+  text-align: center;
+}
+.quote .flower {
+  width: 62%;
+  max-width: 280px;
+  display: block;
+  margin: 0 auto;
+}
+.quote .ha {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 1;
+  margin: -95px 0 26px;
+  position: relative;
+  z-index: 5;
+}
+.quote p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* mempelai */
+.mempelai {
+  background: url("../assets/bg-mempelai.webp") center/cover no-repeat;
+  padding: 30px;
+}
+.glass {
+  background: #ffffffab;
+  border: 1px solid #404f6a33;
+  border-radius: 20px;
+  padding: 20px 20px 28px;
+  text-align: center;
+}
+.m-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gold);
+  text-shadow: 1px 1px 1px #fff;
+  margin-top: 69px;
+}
+.m-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #40506b;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.m-photo {
+  display: block;
+  width: 78%;
+  margin: 22px auto 0;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 200px 200px 18px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.m-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-top: 16px;
+  line-height: 1.15;
+  position: relative;
+  z-index: 5;
+}
+.m-amp {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--navy);
+  margin: 22px 0 0;
+}
+.m-ig {
+  margin-top: 14px;
+}
+
+/* save the date */
+.std {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 50px 20px;
+  overflow: hidden;
+}
+.std::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.53);
+  z-index: 1;
+}
+.std .vid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.std .vid iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+.std > *:not(.vid) {
+  position: relative;
+  z-index: 2;
+}
+.std h2 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 42px;
+  color: #d5af6f;
+}
+.cd {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.cd div {
+  min-width: 64px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: #ffffff26;
+  backdrop-filter: blur(4px);
+  color: #fff;
+  text-align: center;
+}
+.cd b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+.cd span {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+/* acara */
+.acara {
+  background: #4a5a74 url("../assets/bg-amplop.jpg") bottom center/cover;
+  padding: 15px;
+}
+.card {
+  border-radius: 20px;
+  margin: 10px 0;
+  padding: 40px 30px;
+  text-align: center;
+  background: linear-gradient(#ffffff8f, #ffffff8f),
+    url("../assets/bg-mempelai.webp") top center/cover;
+}
+.card.live {
+  padding: 30px;
+  background: linear-gradient(#fffffff0, #fffffff0),
+    url("../assets/bg-mempelai.webp") center/cover;
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--gold);
+  text-shadow: 2px 2px 1px #fff;
+}
+.card .day {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.card .num {
+  font-family: var(--font-display);
+  font-size: 59px;
+  font-weight: 500;
+  color: var(--gold);
+  line-height: 1;
+  margin: 6px 0;
+}
+.card .mon {
+  font-family: var(--font-news);
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.card .time,
+.card .place,
+.card .desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.card .time {
+  margin-top: 6px;
+}
+.card .place {
+  margin: 14px 0 16px;
+}
+.card .desc {
+  margin: 14px 0 8px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  color: var(--ink);
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #404f6a55;
+}
+.divider svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* amplop digital */
+.amplop {
+  background: #4a5a74 url("../assets/bg-amplop.jpg") bottom center/cover;
+  padding: 15px;
+}
+.amplop .box {
+  border-radius: 20px;
+  padding: 44px 20px 40px;
+  text-align: center;
+  background: linear-gradient(#ffffffd6, #ffffffd6),
+    url("../assets/bg-mempelai.webp") top center/cover;
+}
+.amplop p.t {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 12px 0 18px;
+  line-height: 1.5;
+}
+#amplop {
+  display: none;
+  margin-top: 22px;
+}
+#amplop.show {
+  display: block;
+  animation: fadeUp 0.8s ease both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bank {
+  position: relative;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(135deg, #5b6f8f, #33445d);
+  box-shadow: 0 6px 16px rgba(30, 45, 70, 0.35);
+  overflow: hidden;
+}
+.bank .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bank .logo {
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 8px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+.bank .logo img {
+  height: 22px;
+  display: block;
+}
+.bank .chip {
+  width: 42px;
+  height: 32px;
+  object-fit: contain;
+}
+.bank .no {
+  font-family: var(--font-title);
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 18px 0 6px;
+}
+.bank .an {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bank button {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  background: #ffffff2e;
+  color: #fff;
+  border: 1px solid #ffffff80;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.bank button:hover {
+  background: #ffffff55;
+}
+.gift {
+  border: 1px dashed #404f6a66;
+  border-radius: 16px;
+  padding: 18px;
+  background: #ffffffb0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gift h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+.gift div {
+  display: grid;
+  grid-template-columns: 110px 12px 1fr;
+  gap: 2px;
+  margin: 4px 0;
+}
+
+/* penutup */
+.penutup {
+  position: relative;
+  background: #eef1f6 url("../assets/bg-mempelai.webp") center bottom/cover
+    no-repeat;
+}
+.closing1 {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 20px 8px;
+}
+.closing1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, 0.55) 72%,
+    rgba(0, 0, 0, 0.18) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, 0.55) 72%,
+    rgba(0, 0, 0, 0.18) 90%,
+    transparent 100%
+  );
+}
+.closing1 h2 {
+  position: relative;
+  z-index: 5;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 46px;
+  color: #d8af6f;
+  text-shadow: 0 0 8px #fff, 1px 1px 2px #fff;
+}
+.closing2 {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.62) 28%,
+    rgba(255, 255, 255, 0.55) 80%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  min-height: 34vh;
+  padding: 6px 30px 56px;
+  text-align: center;
+}
+.closing1 .birdfield {
+  z-index: 1;
+}
+.closing2 .birdfield {
+  z-index: 0;
+}
+.closing2 > *:not(.birdfield) {
+  position: relative;
+  z-index: 1;
+}
+.closing2 p {
+  font-family: var(--font-news);
+  font-size: 13px;
+  font-weight: 500;
+  color: #242424;
+  line-height: 1.6;
+}
+.closing2 h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  color: #b98e48;
+  text-shadow: 1px 1px 1px #fff;
+  margin-top: 22px;
+}
+.closing2 h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  color: var(--navy-dark);
+  margin-top: 8px;
+}
+.foot {
+  background: #4a5a74;
+  height: 22px;
+}
+
+/* ======== BURUNG & INTERAKSI ======== */
+.birdfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.birds .birdfield {
+  z-index: 0;
+}
+.bd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.8s;
+}
+.bd svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bd .near {
+  animation: flapN var(--f, 0.3s) ease-in-out infinite alternate;
+}
+.bd .far {
+  animation: flapF var(--f, 0.3s) ease-in-out infinite alternate;
+}
+.bd .bob {
+  animation: bob var(--f, 0.3s) ease-in-out infinite alternate;
+}
+@keyframes flapN {
+  0% {
+    transform: rotate(-30deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(58deg) scaleX(0.78);
+  }
+  100% {
+    transform: rotate(148deg) scaleX(1);
+  }
+}
+@keyframes flapF {
+  0% {
+    transform: rotate(-20deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(52deg) scaleX(0.78);
+  }
+  100% {
+    transform: rotate(132deg) scaleX(1);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+.bd.glide .near {
+  animation: none;
+  transform: rotate(14deg) scaleX(0.9);
+}
+.bd.glide .far {
+  animation: none;
+  transform: rotate(-2deg) scaleX(0.9);
+}
+.bd.glide .bob {
+  animation: bob 1.8s ease-in-out infinite alternate;
+}
+.arch {
+  transition: transform 0.25s ease-out;
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+.btn,
+#open,
+.h-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: rip 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rip {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+.heart {
+  position: fixed;
+  z-index: 3000;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+}
+.heart svg {
+  width: 100%;
+  height: 100%;
+}
+.card,
+.glass,
+.bank {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(20, 30, 50, 0.25);
+  }
+}
+
+@font-face{font-family:Cormorant;src:url(../assets/cormorant.woff2)}
+@font-face{font-family:Quicksand;src:url(../assets/quicksand.woff2)}
+@font-face{font-family:Anabele;src:url(../assets/anabele.woff2)}
+:root{--navy:#916c31;--navy-dark:#765221;--gold:#926927;--ink:#644e2b;--font-display:Cormorant,serif;--font-body:Quicksand,sans-serif;--font-script:Anabele,serif;--font-news:Quicksand,sans-serif;--font-title:Cormorant,serif}
+body{background:#f5f2eb}
+.page{background:white;box-shadow:0 0 50px #69471715}
+#kolom{background:#fff;justify-content:center;padding:0 22px 7vh}
+#kolom:before,.hero:before,.closing1:after{background: url(../assets/hero-bg.webp) center bottom/cover;filter:sepia(.85) saturate(.72);opacity:.58}
+#kolom:after{content:'';position:absolute;inset:16px;border:1px solid #b29050a3;outline:1px solid #c5a76860;outline-offset:5px;pointer-events:none}
+#kolom>:not(.birdfield){color:#775019}
+#kolom .c-name,.h-name,.closing2 h2,.quote .ha{font:400 clamp(42px,12vw,56px)/1.25 Anabele,serif}
+#kolom .c-name{margin:0}
+.c-to,.c-guest,#open,.btn{font-family:Quicksand,sans-serif}
+.c-guest{overflow-wrap:anywhere;max-width:100%}
+.c-to{margin-bottom:6px}
+.c-sub{font-size:11px;letter-spacing:4px}
+.cover-date{font:600 17px Cormorant,serif;letter-spacing:4px;margin:14px 0 34px}
+#open,.h-btn,.btn{border-radius:30px;background:linear-gradient(120deg,#745121,#a67d37);color:white;padding:13px 23px;font-weight:600}
+.seal{position:relative;width:104px;height:132px;display:flex;align-items:center;justify-content:center;margin:0 auto 38px;border-radius:50%;border:1px solid #b19052;outline:1px solid #b1905266;outline-offset:5px;color:var(--gold);font:400 46px Cormorant,serif;background:#ffffff80}
+.seal span{font:22px Anabele;align-self:center;margin:25px -3px 0}
+.seal:before,.seal:after{content:'✦';position:absolute;top:-13px;font:21px serif;color:#bb974d}
+.seal:after{top:auto;bottom:-13px}
+.hero,.penutup{background:white}
+.arch{background:#fff9;border:1px solid #c19a5266;padding:36px 10px}
+.photo{padding:18px 0;overflow:visible}
+.photo:before{display:none}
+.photo .seal{margin:0 auto}
+.quote .ha{margin:0 0 20px}
+.quote,.acara,.amplop{background:linear-gradient(#fffdf9ef,#fffaf2eb),url(../assets/bg-amplop.jpg) center/cover;color:var(--ink)}
+.mempelai,.card,.amplop .box,.closing2{background:linear-gradient(#fff9,#fffffff0),url(../assets/bg-mempelai.webp) center/cover}
+.card,.glass,.amplop .box{border:1px solid #bc9b605c}
+.m-title{margin-top:18px}
+.m-text,.place,.closing2 p,.card .time,.card .num,.m-name,.m-amp,.card .place,.card .mon{color:var(--ink)}
+.m-photo{padding:4px;background:white;border:1px solid #bd994e;width:min(80%,225px)}
+.std .vid video{width:100%;height:100%;object-fit:cover}
+.std:before{background:#3c280cb8}
+.std h2,.std .cd *{color:#fff6df}
+.bank{background:linear-gradient(140deg,#a88448,#61421c);box-shadow:0 4px 15px #513c2422}
+.closing1{min-height:43vh}
+.closing1 h2{color:var(--navy-dark)}
+.foot{background:white}
+.birds,.sec .birdfield{z-index:9;pointer-events:none}
+@media(max-height:620px){#kolom .seal{height:84px;width:72px;font-size:30px;margin-bottom:20px}.cover-date{margin:6px 0 14px}#kolom{padding:20px;overflow-y:auto;justify-content:safe center}}
+@media(max-width:360px){.mempelai,.acara,.amplop{padding:12px}.cd{gap:5px}.card{padding:32px 16px}}
+.hero .h-name {font-size:40px}
+.closing2 h2 {font-size:clamp(32px,10vw,42px)}
+#kolom:before,.hero:before,.closing1:after{filter:grayscale(1) sepia(.28);opacity:.51}
+.m-title{font-size:20px}
+#kolom .c-name{font-size:clamp(34px,11vw,50px)}
