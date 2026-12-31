@@ -68,3 +68,38 @@
     else setTimeout(hide, 1500);
   }, { once: true });
 })();
+
+// Mulai dalam interaksi yang sama dengan tombol pembuka.
+(() => {
+  const audio = document.getElementById("music");
+  const toggle = document.getElementById("music-toggle");
+  const opening = document.getElementById("opening");
+  function sync() {
+    const playing = !audio.paused && !audio.error;
+    toggle.classList.toggle("playing", playing);
+    const label = playing ? "Jeda musik" : "Putar musik";
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label + " · Lagu Pernikahan Kita";
+  }
+  function play() {
+    audio.play().catch(sync);
+  }
+  for (const event of ["play", "pause", "error"]) audio.addEventListener(event, sync);
+  toggle.addEventListener("click", () => audio.paused ? play() : audio.pause());
+  window.addEventListener("invitation-open", () => {
+    toggle.hidden = false;
+    audio.volume = opening.hidden ? 0.6 : 0.35;
+    play();
+    if (!opening.hidden) {
+      const observer = new MutationObserver(() => {
+        if (!opening.hidden) return;
+        observer.disconnect();
+        const ramp = setInterval(() => {
+          audio.volume = Math.min(0.6, audio.volume + 0.01);
+          if (audio.volume >= 0.6) clearInterval(ramp);
+        }, 60);
+      });
+      observer.observe(opening, {attributes:true, attributeFilter:["hidden"]});
+    }
+  }, {once:true});
+})();

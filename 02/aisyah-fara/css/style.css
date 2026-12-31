@@ -1217,3 +1217,14 @@ body:not(.locked) .hero .birdfield { opacity: 1; transform: none }
   gap:clamp(10px,2.4vh,24px);
   background:linear-gradient(transparent 46%,rgba(16,27,32,.76)),url(../assets/foto-6.webp) 50% 38%/cover;
 }
+
+#music-toggle {
+  position:fixed; right: max(16px,env(safe-area-inset-right));
+  bottom: max(18px,env(safe-area-inset-bottom)); z-index: 20;
+  width:44px; height:44px; border-radius:50%; border:1px solid #fff9;
+  background:var(--sea); color:white; box-shadow:0 3px 14px #14292d40;
+  cursor:pointer;
+}
+#music-toggle:not([hidden]) {display:grid;place-items:center}
+#music-toggle.playing .play, #music-toggle:not(.playing) .pause {display:none}
+#music-toggle:focus-visible {outline:3px solid var(--bronze);outline-offset:3px}
