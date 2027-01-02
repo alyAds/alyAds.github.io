@@ -82,17 +82,54 @@
       <section class="mempelai">
         <p class="greeting rv">Assalamu'alaikum Wr. Wb</p>
         <p class="intro rv">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.</p>
-        <article class="profile">
-          <img class="portrait rv" src="assets/dina-grayscale.svg" loading="lazy" width="170" height="260" alt="Dina Salsabilla">
-          <h2 class="rv">Dina Salsabilla</h2>
-<p class="rv">Putri kedua dari Bapak Dedi<br>&amp; Ibu Mirna Suphia</p>
-        </article>
-        <p class="amp rv">&amp;</p>
-        <article class="profile">
-          <img class="portrait rv" src="assets/dimas-grayscale.svg" loading="lazy" width="170" height="260" alt="Dimas Ahmad Raihan">
-          <h2 class="rv">Dimas Ahmad Raihan</h2>
-<p class="rv">Putra kedua dari Bapak Haji Heri Said Saring<br>&amp; Ibu Jamaliah S.Ag</p>
-        </article>
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <filter id="sepia-outline" color-interpolation-filters="sRGB">
+              <!-- Use the original portrait luminance. Only the blue backdrop receives the outline. -->
+              <feColorMatrix in="SourceGraphic" type="saturate" values="0"/>
+              <feComponentTransfer result="sepia">
+                <feFuncR type="linear" slope=".86" intercept=".14"/>
+                <feFuncG type="linear" slope=".86" intercept=".09"/>
+                <feFuncB type="linear" slope=".82" intercept=".06"/>
+              </feComponentTransfer>
+              <feColorMatrix in="SourceGraphic" result="blue" values="
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                -2 -3 5 0 -.35"/>
+              <feMorphology in="blue" operator="erode" radius="3" result="inner"/>
+              <feFlood style="flood-color:var(--ink)"/>
+              <feComposite in2="blue" operator="in" result="stroke"/>
+              <feFlood flood-color="#faecd9"/>
+              <feComposite in2="inner" operator="in" result="paper"/>
+              <feMerge>
+                <feMergeNode in="sepia"/>
+                <feMergeNode in="stroke"/>
+                <feMergeNode in="paper"/>
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
+        <div class="couple-panel">
+          <article class="profile">
+            <div class="portrait rv">
+              <img src="assets/dina.webp" alt="Dina Salsabilla" width="768" height="1024" loading="lazy">
+              <span aria-hidden="true">✦</span>
+            </div>
+            <p class="nickname rv">Dina</p>
+            <h2 class="rv">Dina Salsabilla</h2>
+            <p class="rv">Putri kedua dari Bapak Dedi<br>&amp; Ibu Mirna Suphia</p>
+          </article>
+          <article class="profile">
+            <div class="portrait rv">
+              <img src="assets/dimas-peci.webp" alt="Dimas Ahmad Raihan" width="768" height="1024" loading="lazy">
+              <span aria-hidden="true">✦</span>
+            </div>
+            <p class="nickname rv">Dimas</p>
+            <h2 class="rv">Dimas Ahmad Raihan</h2>
+            <p class="rv">Putra kedua dari Bapak Haji Heri Said Saring<br>&amp; Ibu Jamaliah S.Ag</p>
+          </article>
+        </div>
       </section>
 
       <!-- Save The Date -->
