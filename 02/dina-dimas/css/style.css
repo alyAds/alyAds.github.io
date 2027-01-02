@@ -61,7 +61,7 @@
 [hidden] { display: none !important }
 body, p, h1, h2, h3, blockquote, ul, fieldset { margin: 0 }
 body {
-  font: 500 13px/1.55 Quicksand, sans-serif;
+  font: 500 14px/1.55 Quicksand, sans-serif;
   color: #373a38;
   text-align: center;
   background: var(--paper);
@@ -605,8 +605,8 @@ body:not(.locked) .hero .birdfield { opacity: 1; transform: none }
   #kolom { font-size: 11px }
   #cover-title { font-size: 30px }
   #guest { font-size: 16px; letter-spacing: 0 }
-  #open { font-size: 13px; padding: 14px 25px }
-  .hero { font-size: 13px; padding: 68px 0 118px }
+  #open { font-size: 14px; padding: 14px 25px }
+  .hero { font-size: 14px; padding: 68px 0 118px }
   .hero h2 { font-size: 62px }
   .hero time { font-size: 14px }
   .monogram { font-size: 60px }
@@ -704,7 +704,7 @@ footer{background:#fffcf4}
 /* Portraits — Dina & Dimas */
 .mempelai {padding-inline: 14px}
 .couple-panel {
-  width: 100%; margin-top: 12px; padding: 32px 12px clamp(84px,24vw,112px);
+  width: 100%; margin-top: 12px; padding: clamp(50px, 14vw, 72px) 20px clamp(84px,24vw,112px);
   border: 3px solid var(--sea); border-radius: 999px;
   background: rgba(255,248,235,.68);
 }
@@ -724,13 +724,13 @@ footer{background:#fffcf4}
   line-height:1; pointer-events:none;
 }
 .portrait span::before,.portrait span::after {
-  content:"✦"; position:absolute; font-size:13px;
+  content:"✦"; position:absolute; font-size:14px;
 }
-.portrait span::before {right:clamp(126px,43vw,184px);top:35px}
+.portrait span::before {right:clamp(112px,39vw,184px);top:35px}
 .portrait span::after {right:0;top:clamp(88px,27vw,126px)}
 .profile .nickname {font:400 42px/1.15 var(--font-script); color:var(--bronze); margin-top:14px}
 .profile h2 {font:400 clamp(23px,6.7vw,30px)/1.25 var(--font-title)}
-.profile p:last-child {font-size:13px;line-height:1.6}
+.profile p:last-child {font-size:14px;line-height:1.6}
 
 @font-face {
   font-family: "Brittany Signature";
